@@ -1,3 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Python実行テスト</title>
+  <!-- PyScriptの読み込み -->
+  <link rel="stylesheet" href="https://pyscript.net">
+  <script type="module" src="https://pyscript.net"></script>
+</head>
+<body>
+  <h1>ブラウザでPython</h1>
+  
+  <!-- 入力欄とボタン -->
+  <input type="text" id="user-input" placeholder="文字を入力">
+  <button py-click="run_python">実行</button>
+  
+  <!-- 結果を表示する場所 -->
+  <p id="result"></p>
+
+  <!-- ここにPythonコードを書く -->
+  <script type="py">
+    from pyscript import document
 import random
 
 quiz_bank = {
@@ -87,3 +109,12 @@ print("========================================")
 print(f"🎉🎉 おめでとう！{target_correct}回正解したのでゲームクリア！！ 🎉🎉")
 print("========================================")
 
+
+    def run_python(event):
+        # 入力欄から文字を取得
+        text = document.querySelector("#user-input").value
+        # 画面に結果を表示
+        document.querySelector("#result").innerText = f"入力された文字: {text}"
+  </script>
+</body>
+</html>
